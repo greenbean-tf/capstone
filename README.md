@@ -179,15 +179,6 @@ The datasets above and the trained checkpoints are public on Hugging Face:
 
 ---
 
-## Team
-
-| Member | Main responsibilities |
-|---|---|
-| 林程亮 | UMI data collection, Isaac Sim setup, dataset pipeline |
-| 霍朝元 | ACT policy training, hyperparameter tuning, evaluation |
-| 梁家熏 | Evaluation, rollout analysis, Hugging Face model deployment |
-| 黃昱傑 | Report writing, presentation, data quality analysis |
-
 ## References
 
 1. C. Chi et al. *Universal Manipulation Interface: In-the-Wild Robot Teaching Without In-the-Wild Robots.* RSS 2024.
