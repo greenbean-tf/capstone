@@ -78,7 +78,7 @@ flowchart LR
 
 ### 1. Scene generation: why real-world capture was not enough
 
-We first recorded human demonstrations with the **Universal Manipulation Interface (UMI)** [1] and used SLAM to rebuild block poses in simulation. Most of the rebuilt scenes put a block off the edge of the simulated table, so only **8** scenes could be used.
+We first recorded human demonstrations with the **Universal Manipulation Interface (UMI)** [1] and used SLAM to rebuild block poses in simulation. Most of the rebuilt scenes put a block off the edge of the simulated table, so only **37** scenes could be used.
 
 We replaced this with a **random scene sampler** that uses rejection sampling ([`generate_synthetic_poses.py`](scripts/datagen/generate_synthetic_poses.py), [`…_advanced.py`](scripts/datagen/generate_synthetic_poses_advanced.py)). A sampled block position is kept only if it meets all three rules:
 
