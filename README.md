@@ -15,7 +15,7 @@
 ## TL;DR
 
 - **End-to-end imitation-learning pipeline in simulation.** We built every stage ourselves: scene sampling → scripted expert → dataset → policy training → closed-loop evaluation, all on a 7-DoF Franka Panda arm in Isaac Sim.
-- **575 expert demonstrations (~1.16 M frames) generated fully in simulation**, after real-world capture with the Universal Manipulation Interface (UMI) turned out to give only 8 usable scenes. Both datasets are public on Hugging Face.
+- **Expert demonstrations (~1.16 M frames) generated fully in simulation**, after real-world capture with the Universal Manipulation Interface (UMI) turned out to give only 37 usable scenes. Both datasets are public on Hugging Face.
 - **A harder task we designed ourselves.** We extended a single-basket task into *color sorting* with three baskets, so the policy has to connect what an object looks like with where it must go.
 - **A failure analysis, not just a number.** Per-stage success drops from **50 % → 30 % → 20 %** along the sort sequence. This matches the expected pattern of compounding error in behavior cloning, and it points to concrete next steps: recovery data and DAgger.
 
@@ -69,7 +69,7 @@ flowchart LR
     D --> E[ACT policy training<br/>LeRobot]
     E --> F[Closed-loop rollout<br/>in Isaac Sim]
     F --> G[Per-color success metrics]
-    U[UMI human demos<br/>+ SLAM] -.->|only 8 usable scenes| A
+    U[UMI human demos<br/>+ SLAM] -.->|only 37 usable scenes| A
 ```
 
 ---
@@ -98,7 +98,7 @@ A finite-state machine (FSM) runs a 7-phase routine for each block: **hover → 
 
 | Dataset | Episodes | Frames | Link |
 |---|---:|---:|---|
-| Entry: Toy Block Collection | 350 | 688,500 | [`greenbeanleo/toyblock_synth_dataset`](https://huggingface.co/datasets/greenbeanleo/toyblock_synth_dataset) |
+| Entry: Toy Block Collection | 400 | 688,500 | [`greenbeanleo/toyblock_synth_dataset`](https://huggingface.co/datasets/greenbeanleo/toyblock_synth_dataset) |
 | Advanced: Color Sort Blocks | 225 | 467,804 | [`greenbeanleo/color_sort_blocks_dataset`](https://huggingface.co/datasets/greenbeanleo/color_sort_blocks_dataset) |
 
 ### 3. Policy: from Diffusion Policy to ACT
